@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thyroid Disorders - PowerPoint Style Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: auto;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            margin: 20px 0;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-height: 600px;
+            position: relative;
+            page-break-after: always;
+        }
+
+        .slide-header {
+            border-bottom: 3px solid #4a90e2;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .slide-title {
+            color: #2c3e50;
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .slide-subtitle {
+            color: #7f8c8d;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #95a5a6;
+            font-size: 0.9em;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .content-list {
+            list-style: none;
+        }
+
+        .content-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #ecf0f1;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .content-list li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: #4a90e2;
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .data-table tr:hover {
+            background: #e3f2fd;
+            transition: background 0.3s ease;
+        }
+
+        .anatomy-diagram {
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .flowchart {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .flowchart-box {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 5px;
+            min-width: 120px;
+            position: relative;
+        }
+
+        .flowchart-arrow {
+            font-size: 1.5em;
+            color: #4a90e2;
+            margin: 0 10px;
+        }
+
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .symptom-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4a90e2;
+            transition: transform 0.3s ease;
+        }
+
+        .symptom-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .drug-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .drug-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .drug-card h3 {
+            color: #4a90e2;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .dosage-info {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .monitoring-timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .timeline-point {
+            background: #4a90e2;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #bdc3c7;
+            z-index: 1;
+        }
+
+        .reference-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .ref-card {
+            background: linear-gradient(135deg, #55efc4, #00b894);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .ref-card h4 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .ref-value {
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+                margin: 10px 0;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .slide-title {
+                font-size: 1.8em;
+            }
+        }
+
+        .emergency-alert {
+            background: linear-gradient(135deg, #ff7675, #d63031);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #fff;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 118, 117, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 118, 117, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 118, 117, 0); }
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .nav-button {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background: #357abd;
+        }
+
+        .slide {
+            display: block;
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        
+        <!-- Slide 1: Title Slide -->
+        <div class="slide active">
+            <div style="text-align: center; padding-top: 100px;">
+                <h1 style="font-size: 3em; color: #2c3e50; margin-bottom: 30px;">THYROID DISORDERS</h1>
+                <h2 style="font-size: 1.5em; color: #7f8c8d; margin-bottom: 40px;">Pharmacotherapy Principles and Practice</h2>
+                <div style="background: linear-gradient(135deg, #74b9ff, #0984e3); color: white; padding: 30px; border-radius: 15px; margin: 40px auto; max-width: 600px;">
+                    <h3 style="margin-bottom: 20px;">A Comprehensive Clinical Review</h3>
+                    <p style="font-size: 1.1em;">Evidence-based approach to diagnosis, treatment, and management</p>
+                </div>
+            </div>
+            <div class="slide-number">1</div>
+        </div>
+
+        <!-- Slide 2: Learning Objectives -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Learning Objectives</h2>
+                <p class="slide-subtitle">Upon completion, you will be able to:</p>
+            </div>
+            <ul class="content-list" style="font-size: 1.1em;">
+                <li>Describe the normal regulation of thyroid hormone synthesis, secretion, and mechanism of action</li>
+                <li>Recognize the signs, symptoms, and laboratory abnormalities associated with hypothyroidism and hyperthyroidism</li>
+                <li>Identify drug interactions that affect thyroid function or thyroid hormone replacement therapy</li>
+                <li>Develop appropriate treatment plans for patients with hypothyroidism and hyperthyroidism</li>
+                <li>Formulate monitoring plans for patients receiving treatment for thyroid disorders</li>
+            </ul>
+            <div class="highlight-box">
+                <h3 style="margin-bottom: 10px;">🎯 Key Focus Areas</h3>
+                <p>Clinical assessment • Pharmacotherapy selection • Patient monitoring • Safety considerations</p>
+            </div>
+            <div class="slide-number">2</div>
+        </div>
+
+        <!-- Slide 3: Epidemiology -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Epidemiology & Clinical Impact</h2>
+            </div>
+            <div class="content-grid">
+                <div>
+                    <h3 style="color: #4a90e2; margin-bottom: 15px;">Prevalence Statistics</h3>
+                    <div class="symptoms-grid">
+                        <div class="symptom-card">
+                            <h4>Hypothyroidism</h4>
+                            <div style="font-size: 2em; color: #e74c3c; font-weight: bold;">1-2%</div>
+                            <p>of population</p>
+                        </div>
+                        <div class="symptom-card">
+                            <h4>Hyperthyroidism</h4>
+                            <div style="font-size: 2em; color: #e74c3c; font-weight: bold;">0.5-1%</div>
+                            <p>of population</p>
+                        </div>
+                        <div class="symptom-card">
+                            <h4>Gender Ratio</h4>
+                            <div style="font-size: 2em; color: #e74c3c; font-weight: bold;">5:1</div>
+                            <p>Female:Male</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="warning-box">
+                        <h3>⚠️ Clinical Significance</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 8px 0;">• Affects all organ systems</li>
+                            <li style="padding: 8px 0;">• Increases with age</li>
+                            <li style="padding: 8px 0;">• Often underdiagnosed</li>
+                            <li style="padding: 8px 0;">• Serious complications if untreated</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">3</div>
+        </div>
+
+        <!-- Slide 4: Thyroid Anatomy -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Thyroid Anatomy & Physiology</h2>
+            </div>
+            <div class="content-grid">
+                <div>
+                    <svg class="anatomy-diagram" viewBox="0 0 400 300" style="background: #f8f9fa; border: 2px solid #e0e0e0;">
+                        <!-- Thyroid gland -->
+                        <ellipse cx="200" cy="150" rx="80" ry="40" fill="#ff7675" stroke="#d63031" stroke-width="2"/>
+                        <ellipse cx="160" cy="130" rx="30" ry="25" fill="#fd79a8" stroke="#e84393" stroke-width="1"/>
+                        <ellipse cx="240" cy="130" rx="30" ry="25" fill="#fd79a8" stroke="#e84393" stroke-width="1"/>
+                        
+                        <!-- Trachea -->
+                        <rect x="190" y="190" width="20" height="80" fill="#a0a0a0" stroke="#808080" stroke-width="1"/>
+                        
+                        <!-- Labels -->
+                        <text x="120" y="120" font-family="Arial" font-size="12" fill="#2c3e50">Left Lobe</text>
+                        <text x="250" y="120" font-family="Arial" font-size="12" fill="#2c3e50">Right Lobe</text>
+                        <text x="210" y="185" font-family="Arial" font-size="12" fill="#2c3e50">Isthmus</text>
+                        <text x="215" y="235" font-family="Arial" font-size="12" fill="#2c3e50">Trachea</text>
+                        
+                        <!-- Title -->
+                        <text x="200" y="30" font-family="Arial" font-size="16" fill="#2c3e50" text-anchor="middle" font-weight="bold">Thyroid Gland Structure</text>
+                    </svg>
+                </div>
+                <div>
+                    <h3 style="color: #4a90e2; margin-bottom: 15px;">Key Features</h3>
+                    <ul class="content-list">
+                        <li><strong>Location:</strong> Anterior neck, below thyroid cartilage</li>
+                        <li><strong>Weight:</strong> 15-25 grams in adults</li>
+                        <li><strong>Structure:</strong> Two lobes connected by isthmus</li>
+                        <li><strong>Blood supply:</strong> Superior & inferior thyroid arteries</li>
+                        <li><strong>Innervation:</strong> Sympathetic & parasympathetic</li>
+                    </ul>
+                    
+                    <div class="success-box" style="margin-top: 20px;">
+                        <h4>🔬 Cellular Components</h4>
+                        <p><strong>Follicular cells:</strong> T4 & T3 synthesis</p>
+                        <p><strong>Parafollicular cells:</strong> Calcitonin production</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">4</div>
+        </div>
+
+        <!-- Slide 5: HPT Axis -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Hypothalamic-Pituitary-Thyroid Axis</h2>
+            </div>
+            <div style="text-align: center;">
+                <div class="flowchart">
+                    <div class="flowchart-box">
+                        <strong>HYPOTHALAMUS</strong><br>
+                        <small>TRH Release</small>
+                    </div>
+                    <div class="flowchart-arrow">⬇️</div>
+                    <div class="flowchart-box">
+                        <strong>ANTERIOR PITUITARY</strong><br>
+                        <small>TSH Release</small>
+                    </div>
+                    <div class="flowchart-arrow">⬇️</div>
+                    <div class="flowchart-box">
+                        <strong>THYROID GLAND</strong><br>
+                        <small>T4 & T3 Release</small>
+                    </div>
+                </div>
+                
+                <div style="margin: 30px 0; padding: 20px; background: #e8f4fd; border-radius: 10px;">
+                    <h3 style="color: #4a90e2;">Negative Feedback Loop</h3>
+                    <p style="font-size: 1.1em; margin-top: 10px;">↑ T4/T3 → ↓ TSH & TRH</p>
+                    <p style="font-size: 1.1em;">↓ T4/T3 → ↑ TSH & TRH</p>
+                </div>
+            </div>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Hormone</th>
+                        <th>Source</th>
+                        <th>Primary Function</th>
+                        <th>Regulation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>TRH</strong></td>
+                        <td>Hypothalamus</td>
+                        <td>Stimulates TSH release</td>
+                        <td>Feedback inhibition by T4/T3</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TSH</strong></td>
+                        <td>Anterior Pituitary</td>
+                        <td>Stimulates thyroid hormone synthesis</td>
+                        <td>Feedback inhibition by T4/T3</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T4</strong></td>
+                        <td>Thyroid Gland</td>
+                        <td>Metabolic regulation (prohormone)</td>
+                        <td>TSH stimulation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T3</strong></td>
+                        <td>Thyroid Gland + Peripheral</td>
+                        <td>Active metabolic hormone</td>
+                        <td>TSH + Peripheral conversion</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="slide-number">5</div>
+        </div>
+
+        <!-- Slide 6: Hormone Synthesis -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Thyroid Hormone Synthesis</h2>
+            </div>
+            <div class="content-grid">
+                <div>
+                    <h3 style="color: #4a90e2; margin-bottom: 20px;">Step-by-Step Process</h3>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                        <ol style="list-style: decimal; padding-left: 20px; line-height: 2;">
+                            <li><strong>Iodide uptake</strong> via sodium-iodide symporter</li>
+                            <li><strong>Iodide oxidation</strong> to iodine by thyroid peroxidase</li>
+                            <li><strong>Iodination</strong> of tyrosine residues in thyroglobulin</li>
+                            <li><strong>Coupling reaction</strong> forms T4 and T3</li>
+                            <li><strong>Storage</strong> in colloid as thyroglobulin</li>
+                            <li><strong>Release</strong> via proteolysis and secretion</li>
+                        </ol>
+                    </div>
+                </div>
+                <div>
+                    <div class="reference-values">
+                        <div class="ref-card">
+                            <h4>T4 Production</h4>
+                            <div class="ref-value">90%</div>
+                            <p>of total hormone</p>
+                        </div>
+                        <div class="ref-card">
+                            <h4>T3 Production</h4>
+                            <div class="ref-value">10%</div>
+                            <p>of total hormone</p>
+                        </div>
+                        <div class="ref-card">
+                            <h4>T3 Potency</h4>
+                            <div class="ref-value">3-4x</div>
+                            <p>more active than T4</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>🔑 Key Enzymes</h4>
+                        <p><strong>Thyroid Peroxidase (TPO):</strong> Iodination & coupling</p>
+                        <p><strong>5'-Deiodinases:</strong> Peripheral T4→T3 conversion</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">6</div>
+        </div>
+
+        <!-- Slide 7: Laboratory Tests -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Laboratory Assessment</h2>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Test</th>
+                        <th>Normal Range</th>
+                        <th>Hypothyroidism</th>
+                        <th>Hyperthyroidism</th>
+                        <th>Clinical Use</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #e8f5e8;">
+                        <td><strong>TSH</strong></td>
+                        <td>0.4-4.0 mIU/L</td>
+                        <td style="color: #e74c3c;">↑ Elevated</td>
+                        <td style="color: #3498db;">↓ Suppressed</td>
+                        <td>Primary screening test</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Free T4</strong></td>
+                        <td>0.8-1.8 ng/dL</td>
+                        <td style="color: #3498db;">↓ Low</td>
+                        <td style="color: #e74c3c;">↑ Elevated</td>
+                        <td>Confirms dysfunction</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total T4</strong></td>
+                        <td>4.5-11.2 μg/dL</td>
+                        <td style="color: #3498db;">↓ Low</td>
+                        <td style="color: #e74c3c;">↑ Elevated</td>
+                        <td>Affected by binding proteins</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Free T3</strong></td>
+                        <td>2.3-4.2 pg/mL</td>
+                        <td style="color: #3498db;">↓ Low/Normal</td>
+                        <td style="color: #e74c3c;">↑ Elevated</td>
+                        <td>T3 toxicosis detection</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Anti-TPO</strong></td>
+                        <td><35 IU/mL</td>
+                        <td style="color: #e74c3c;">↑ Often elevated</td>
+                        <td style="color: #f39c12;">Variable</td>
+                        <td>Autoimmune thyroiditis</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TRAb</strong></td>
+                        <td><1.75 IU/L</td>
+                        <td style="color: #95a5a6;">Normal</td>
+                        <td style="color: #e74c3c;">↑ Graves' disease</td>
+                        <td>Graves' disease diagnosis</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="success-box">
+                <h4>📋 Testing Strategy</h4>
+                <p><strong>First-line:</strong> TSH alone for screening</p>
+                <p><strong>Abnormal TSH:</strong> Add Free T4</p>
+                <p><strong>Suspected hyperthyroidism:</strong> Consider Free T3</p>
+            </div>
+            <div class="slide-number">7</div>
+        </div>
+
+        <!-- Slide 8: Hypothyroidism Clinical Presentation -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Hypothyroidism: Clinical Presentation</h2>
+            </div>
+            <div class="content-grid">
+                <div>
+                    <h3 style="color: #e74c3c; margin-bottom: 20px;">Signs & Symptoms</h3>
+                    <div class="symptoms-grid">
+                        <div class="symptom-card">
+                            <h4>General</h4>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                                <li>• Fatigue</li>
+                                <li>• Weight gain</li>
+                                <li>• Cold intolerance</li>
+                                <li>• Lethargy</li>
+                            </ul>
+                        </div>
+                        <div class="symptom-card">
+                            <h4>Cardiovascular</h4>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                                <li>• Bradycardia</li>
+                                <li>• Hypertension</li>
+                                <li>• Heart failure</li>
+                                <li>• Pericardial effusion</li>
+                            </ul>
+                        </div>
+                        <div class="symptom-card">
+                            <h4>Neurologic</h4>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                                <li>• Memory impairment</li>
+                                <li>• Depression</li>
+                                <li>• Delayed reflexes</li>
+                                <li>• Paresthesias</li>
+                            </ul>
+                        </div>
+                        <div class="symptom-card">
+                            <h4>Dermatologic</h4>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                                <li>• Dry skin</li>
+                                <li>• Hair loss</li>
+                                <li>• Brittle nails</li>
+                                <li>• Myxedema</li>
+                            </ul>
+                        </div>
+                        <div class="symptom-card">
+                            <h4>Reproductive</h4>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                                <li>• Menstrual irregularities</li>
+                                <li>• Infertility</li>
+                                <li>• Decreased libido</li>
+                                <li>• Erectile dysfunction</li>
+                            </ul>
+                        </div>
+                        <div class="symptom-card">
+                            <h4>GI/Other</h4>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                                <li>• Constipation</li>
+                                <li>• Hoarseness</li>
+                                <li>• Muscle weakness</li>
+                                <li>• Joint pain</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="emergency-alert">
+                        <h3>🚨 MYXEDEMA COMA</h3>
+                        <p><strong>Medical Emergency!</strong></p>
+                        <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                            <li>• Altered mental status</li>
+                            <li>• Hypothermia (<95°F)</li>
+                            <li>• Bradycardia</li>
+                            <li>• Hypoventilation</li>
+                            <li>• Hypotension</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>Mortality:</strong> 30-60%</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>⚖️ Severity Classification</h4>
+                        <p><strong>Subclinical:</strong> TSH 4.5-10 mIU/L + Normal Free T4</p>
+                        <p><strong>Overt:</strong> TSH >10 mIU/L + Low Free T4</p>
+                        <p><strong>Severe:</strong> TSH >50 mIU/L + Very low Free T4</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">8</div>
+        </div>
+
+        <!-- Slide 9: Hypothyroidism Etiology -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Hypothyroidism: Etiology</h2>
+            </div>
+            <div class="content-grid">
+                <div>
+                    <div style="background: #e8f5e8; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="color: #27ae60;">Primary Hypothyroidism (95%)</h3>
+                        <ul class="content-list">
+                            <li><strong>Hashimoto's thyroiditis</strong> (most common in iodine-sufficient areas)</li>
+                            <li><strong>Iodine deficiency</strong> (most common worldwide)</li>
+                            <li><strong>Post-radioactive iodine therapy</strong></li>
+                            <li><strong>Post-thyroidectomy</strong></li>
+                            <li><strong>External radiation therapy</strong></li>
+                            <li><strong>Drug-induced</strong></li>
+                            <li><strong>Congenital hypothyroidism</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div style="background: #fff3cd; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="color: #856404;">Secondary Hypothyroidism (<5%)</h3>
+                        <ul class="content-list">
+                            <li><strong>Pituitary disorders</strong>
+                                <ul style="margin-left: 20px; margin-top: 5px;">
+                                    <li>Pituitary adenoma</li>
+                                    <li>Pituitary surgery/radiation</li>
+                                    <li>Sheehan syndrome</li>
+                                </ul>
+                            </li>
+                            <li><strong>Hypothalamic disorders</strong>
+                                <ul style="margin-left: 20px; margin-top: 5px;">
+                                    <li>Craniopharyngioma</li>
+                                    <li>Trauma</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Drug Class</th>
+                        <th>Examples</th>
+                        <th>Mechanism</th>
+                        <th>Reversibility</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Antiarrhythmic</strong></td>
+                        <td>Amiodarone</td>
+                        <td>Iodine excess, direct toxicity</td>
+                        <td>May persist months after D/C</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mood Stabilizer</strong></td>
+                        <td>Lithium</td>
+                        <td>Inhibits hormone release</td>
+                        <td>Usually reversible</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Immunomodulator</strong></td>
+                        <td>Interferon-α</td>
+                        <td>Autoimmune destruction</td>
+                        <td>May be permanent</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tyrosine Kinase Inhibitors</strong></td>
+                        <td>Sunitinib, Sorafenib</td>
+                        <td>Multiple mechanisms</td>
+                        <td>Usually reversible</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="slide-number">9</div>
+        </div>
+
+        <!-- Slide 10: Levothyroxine Therapy -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Levothyroxine Therapy</h2>
+                <p class="slide-subtitle">The Gold Standard Treatment</p>
+            </div>
+            <div class="content-grid">
+                <div>
+                    <div class="success-box">
+                        <h3>✅ Why Levothyroxine?</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>• Identical to endogenous T4</li>
+                            <li>• Reliable peripheral T4→T3 conversion</li>
+                            <li>• Long half-life (7 days)</li>
+                            <li>• Once-daily dosing</li>
+                            <li>• Extensive clinical experience</li>
+                            <li>• Cost-effective</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dosage-info">
+                        <h4 style="color: #4a90e2;">Initial Dosing Guidelines</h4>
+                        <table style="width: 100%; margin-top: 10px;">
+                            <tr style="background: #f8f9fa;">
+                                <td><strong>Patient Population</strong></td>
+                                <td><strong>Starting Dose</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Healthy adults <65 years</td>
+                                <td>1.6 mcg/kg/day</td>
+                            </tr>
+                            <tr style="background: #f8f9fa;">
+                                <td>Elderly (>65 years)</td>
+                                <td>25-50 mcg/day</td>
+                            </tr>
+                            <tr>
+                                <td>Cardiac disease</td>
+                                <td>12.5-25 mcg/day</td>
+                            </tr>
+                            <tr style="background: #f8f9fa;">
+                                <td>Severe hypothyroidism</td>
+                                <td>12.5-25 mcg/day</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <div class="highlight-box">
+                        <h3>📋 Administration Guidelines</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li><strong>Timing:</strong> 30-60 minutes before breakfast</li>
+                            <li><strong>Empty stomach:</strong> Improves absorption</li>
+                            <li><strong>Consistency:</strong> Same time daily</li>
+                            <li><strong>Water only:</strong> Avoid coffee, juice</li>
+                            <li><strong>Drug separation:</strong> 4+ hours from interfering meds</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-values">
+                        <div class="ref-card">
+                            <h4>Bioavailability</h4>
+                            <div class="ref-value">70-80%</div>
+                            <p>oral absorption</p>
+                        </div>
+                        <div class="ref-card">
+                            <h4>Half-life</h4>
+                            <div class="ref-value">7 days</div>
+                            <p>in euthyroid patients</p>
+                        </div>
+                        <div class="ref-card">
+                            <h4>Steady State</h4>
+                            <div class="ref-value">6-8 weeks</div>
+                            <p>after dose change</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">10</div>
+        </div>
+
+        <!-- Slide 11: Drug Interactions -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Levothyroxine Drug Interactions</h2>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Interaction Type</th>
+                        <th>Medications</th>
+                        <th>Mechanism</th>
+                        <th>Management</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #ffebee;">
+                        <td rowspan="6"><strong>Decreased Absorption</strong></td>
+                        <td>Calcium carbonate</td>
+                        <td>Chelation/pH changes</td>
+                        <td rowspan="6">Separate by 4+ hours</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td>Iron supplements</td>
+                        <td>Chelation</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td>Proton pump inhibitors</td>
+                        <td>Reduced gastric acidity</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td>Sucralfate</td>
+                        <td>Binding</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td>Cholestyramine</td>
+                        <td>Bile acid sequestration</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td>Soybean products</td>
+                        <td>Unknown</td>
+                    </tr>
+                    <tr style="background: #e8f5e8;">
+                        <td rowspan="4"><strong>Increased Metabolism</strong></td>
+                        <td>Phenytoin</td>
+                        <td>Enzyme induction</td>
+                        <td rowspan="4">Monitor TSH; may need dose ↑</td>
+                    </tr>
+                    <tr style="background: #e8f5e8;">
+                        <td>Carbamazepine</td>
+                        <td>Enzyme induction</td>
+                    </tr>
+                    <tr style="background: #e8f5e8;">
+                        <td>Rifampin</td>
+                        <td>Enzyme induction</td>
+                    </tr>
+                    <tr style="background: #e8f5e8;">
+                        <td>Sertraline</td>
+                        <td>Unknown mechanism</td>
+                    </tr>
+                    <tr style="background: #fff3e0;">
+                        <td rowspan="2"><strong>Protein Binding</strong></td>
+                        <td>Salicylates (high dose)</td>
+                        <td>Displacement from proteins</td>
+                        <td rowspan="2">Monitor free T4</td>
+                    </tr>
+                    <tr style="background: #fff3e0;">
+                        <td>Furosemide (high dose)</td>
+                        <td>Displacement from proteins</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="warning-box">
+                <h3>⚠️ Clinical Pearl</h3>
+                <p><strong>Most common cause of "treatment failure":</strong> Drug interactions reducing absorption</p>
+                <p><strong>Key rule:</strong> Take levothyroxine alone with water, separate from other medications by 4+ hours</p>
+            </div>
+            <div class="slide-number">11</div>
+        </div>
+
+        <!-- Slide 12: Monitoring Levothyroxine -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Monitoring Levothyroxine Therapy</h2>
+            </div>
+            <div class="monitoring-timeline">
+                <div class="timeline-line"></div>
+                <div class="timeline-point">
+                    <strong>Baseline</strong><br>
+                    <small>TSH, Free T4</small>
+                </div>
+                <div class="timeline-point">
+                    <strong>6-8 weeks</strong><br>
+                    <small>TSH</small>
+                </div>
+                <div class="timeline-point">
+                    <strong>Stable dose</strong><br>
+                    <small>TSH annually</small>
+                </div>
+            </div>
+            
+            <div class="content-grid">
+                <div>
+                    <div class="success-box">
+                        <h3>🎯 Target Goals</h3>
+                        <p><strong>General population:</strong> TSH 0.4-4.0 mIU/L</p>
+                        <p><strong>Pregnancy (1st trimester):</strong> TSH <2.5 mIU/L</p>
+                        <p><strong>Pregnancy (2nd/3rd trimester):</strong> TSH <3.0 mIU/L</p>
+                        <p><strong>Elderly:</strong> TSH 4-6 mIU/L may be acceptable</p>
+                    </div>
+                    
+                    <div class="dosage-info">
+                        <h4>Dose Adjustment Guidelines</h4>
+                        <table style="width: 100%; margin-top: 10px; font-size: 0.9em;">
+                            <tr style="background: #f8f9fa;">
+                                <td><strong>TSH Result</strong></td>
+                                <td><strong>Action</strong></td>
+                            </tr>
+                            <tr>
+                                <td>TSH >4.0 mIU/L</td>
+                                <td>Increase dose by 12.5-25 mcg</td>
+                            </tr>
+                            <tr style="background: #f8f9fa;">
+                                <td>TSH <0.4 mIU/L</td>
+                                <td>Decrease dose by 12.5-25 mcg</td>
+                            </tr>
+                            <tr>
+                                <td>TSH 0.4-4.0 mIU/L</td>
+                                <td>Continue current dose</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <div class="highlight-box">
+                        <h3>📊 Monitoring Parameters</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li><strong>Primary:</strong> TSH level</li>
+                            <li><strong>Secondary:</strong> Free T4 (if needed)</li>
+                            <li><strong>Symptoms:</strong> Energy, weight, mood</li>
+                            <li><strong>Cardiac:</strong> Heart rate, rhythm</li>
+                            <li><strong>Bone:</strong> DEXA scan if overreplacement</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <h3>🔄 When to Recheck TSH</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>• 6-8 weeks after dose change</li>
+                            <li>• Annually once stable</li>
+                            <li>• Pregnancy: every 4-6 weeks</li>
+                            <li>• New interacting medications</li>
+                            <li>• Significant weight change</li>
+                            <li>• Return of symptoms</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">12</div>
+        </div>
+
+        <!-- Slide 13: Hyperthyroidism Overview -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Hyperthyroidism: Overview</h2>
+            </div>
+            <div class="content-grid">
+                <div>
+                    <h3 style="color: #e74c3c; margin-bottom: 20px;">Clinical Presentation</h3>
+                    <div class="symptoms-grid">
+                        <div class="symptom-card">
+                            <h4>General</h4>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                                <li>• Weight loss</li>
+                                <li>• Heat intolerance</li>
+                                <li>• Fatigue</li>
+                                <li>• Weakness</li>
+                            </ul>
+                        </div>
+                        <div class="symptom-card">
+                            <h4>Cardiovascular</h4>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                                <li>• Tachycardia</li>
+                                <li>• Palpitations</li>
+                                <li>• Atrial fibrillation</li>
+                                <li>• Heart failure</li>
+                            </ul>
+                        </div>
+                        <div class="symptom-card">
+                            <h4>Neurologic</h4>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                                <li>• Anxiety</li>
+                                <li>• Irritability</li>
+                                <li>• Tremor</li>
+                                <li>• Insomnia</li>
+                            </ul>
+                        </div>
+                        <div class="symptom-card">
+                            <h4>GI</h4>
+                            <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                                <li>• Diarrhea</li>
+                                <li>• Increased appetite</li>
+                                <li>• Nausea</li>
+                                <li>• Vomiting</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <table class="data-table" style="font-size: 0.9em;">
+                        <thead>
+                            <tr>
+                                <th>Etiology</th>
+                                <th>Frequency</th>
+                                <th>Key Features</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: #e8f5e8;">
+                                <td><strong>Graves' Disease</strong></td>
+                                <td>70-80%</td>
+                                <td>Diffuse goiter, ophthalmopathy, TRAb+</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Toxic Multinodular Goiter</strong></td>
+                                <td>15-20%</td>
+                                <td>Multiple nodules, elderly patients</td>
+                            </tr>
+                            <tr style="background: #e8f5e8;">
+                                <td><strong>Toxic Adenoma</strong></td>
+                                <td>3-5%</td>
+                                <td>Single hyperfunctioning nodule</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Thyroiditis</strong></td>
+                                <td>1-3%</td>
+                                <td>Transient, painful/painless</td>
+                            </tr>
+                            <tr style="background: #e8f5e8;">
+                                <td><strong>Drug-induced</strong></td>
+                                <td>1-2%</td>
+                                <td>Amiodarone, iodine excess</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="emergency-alert">
+                        <h3>🚨 THYROID STORM</h3>
+                        <p><strong>Life-threatening emergency!</strong></p>
+                        <ul style="list-style: none; padding: 0; margin-top: 10px;">
+                            <li>• Fever >38.5°C (101.3°F)</li>
+                            <li>• Severe tachycardia</li>
+                            <li>• Altered mental status</li>
+                            <li>• Heart failure</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Mortality:</strong> 10-30%</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">13</div>
+        </div>
+
+        <!-- Slide 14: Antithyroid Medications -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Antithyroid Medications (Thioamides)</h2>
+            </div>
+            <div class="drug-comparison">
+                <div class="drug-card" style="border-color: #27ae60;">
+                    <h3 style="color: #27ae60;">METHIMAZOLE (MMI)</h3>
+                    <div class="dosage-info">
+                        <p><strong>Mechanism:</strong> Inhibits thyroid peroxidase</p>
+                        <p><strong>Initial dose:</strong> 10-40 mg/day</p>
+                        <p><strong>Maintenance:</strong> 5-15 mg/day</p>
+                        <p><strong>Frequency:</strong> Once daily</p>
+                    </div>
+                    <div class="success-box" style="margin-top: 15px;">
+                        <h4>✅ Advantages</h4>
+                        <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                            <li>• Longer half-life</li>
+                            <li>• Once daily dosing</li>
+                            <li>• Lower hepatotoxicity risk</li>
+                            <li>• Preferred in most cases</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="drug-card" style="border-color: #e74c3c;">
+                    <h3 style="color: #e74c3c;">PROPYLTHIOURACIL (PTU)</h3>
+                    <div class="dosage-info">
+                        <p><strong>Mechanism:</strong> Inhibits TPO + blocks T4→T3 conversion</p>
+                        <p><strong>Initial dose:</strong> 300-600 mg/day</p>
+                        <p><strong>Maintenance:</strong> 100-300 mg/day</p>
+                        <p><strong>Frequency:</strong> TID dosing</p>
+                    </div>
+                    <div class="warning-box" style="margin-top: 15px;">
+                        <h4>⚠️ Considerations</h4>
+                        <ul style="list-style: none; padding: 0; font-size: 0.9em;">
+                            <li>• Higher hepatotoxicity risk</li>
+                            <li>• Multiple daily doses</li>
+                            <li>• Preferred in 1st trimester pregnancy</li>
+                            <li>• Used in thyroid storm</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Adverse Effect</th>
+                        <th>Frequency</th>
+                        <th>Severity</th>
+                        <th>Management</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Skin rash</strong></td>
+                        <td>1-5%</td>
+                        <td>Mild</td>
+                        <td>Switch to alternative thioamide</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td><strong>Agranulocytosis</strong></td>
+                        <td>0.2-0.5%</td>
+                        <td>Severe</td>
+                        <td>Discontinue immediately, supportive care</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hepatotoxicity</strong></td>
+                        <td>PTU > MMI</td>
+                        <td>Severe</td>
+                        <td>Monitor LFTs, discontinue if severe</td>
+                    </tr>
+                    <tr style="background: #fff3e0;">
+                        <td><strong>Arthralgia</strong></td>
+                        <td>1-2%</td>
+                        <td>Mild-Moderate</td>
+                        <td>Symptomatic treatment</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="slide-number">14</div>
+        </div>
+
+        <!-- Slide 15: Treatment Options Comparison -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Hyperthyroidism Treatment Options</h2>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Treatment</th>
+                        <th>Advantages</th>
+                        <th>Disadvantages</th>
+                        <th>Ideal Candidates</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #e8f5e8;">
+                        <td><strong>Antithyroid Drugs</strong><br><small>(MMI/PTU)</small></td>
+                        <td>
+                            • Reversible<br>
+                            • No radiation<br>
+                            • Pregnancy safe (PTU)<br>
+                            • Cost-effective initially
+                        </td>
+                        <td>
+                            • Long-term therapy<br>
+                            • Side effects<br>
+                            • Compliance issues<br>
+                            • High recurrence rate
+                        </td>
+                        <td>
+                            • Pregnancy<br>
+                            • Young patients<br>
+                            • Small goiter<br>
+                            • First episode Graves'
+                        </td>
+                    </tr>
+                    <tr style="background: #fff3e0;">
+                        <td><strong>Radioactive Iodine</strong><br><small>(¹³¹I)</small></td>
+                        <td>
+                            • Definitive treatment<br>
+                            • No surgery<br>
+                            • Cost-effective<br>
+                            • Outpatient procedure
+                        </td>
+                        <td>
+                            • Radiation exposure<br>
+                            • Delayed response<br>
+                            • Usually causes hypothyroidism<br>
+                            • May worsen eye disease
+                        </td>
+                        <td>
+                            • Failed medical therapy<br>
+                            • Toxic multinodular goiter<br>
+                            • Elderly patients<br>
+                            • Poor surgical candidates
+                        </td>
+                    </tr>
+                    <tr style="background: #e3f2fd;">
+                        <td><strong>Thyroidectomy</strong><br><small>(Surgical)</small></td>
+                        <td>
+                            • Rapid definitive treatment<br>
+                            • Allows tissue diagnosis<br>
+                            • Immediate control<br>
+                            • No radiation
+                        </td>
+                        <td>
+                            • Surgical risks<br>
+                            • Permanent hypothyroidism<br>
+                            • Risk of complications<br>
+                            • Higher cost
+                        </td>
+                        <td>
+                            • Large goiter<br>
+                            • Compressive symptoms<br>
+                            • Suspected malignancy<br>
+                            • Patient preference
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="content-grid" style="margin-top: 30px;">
+                <div class="highlight-box">
+                    <h3>🎯 Treatment Selection Factors</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>• <strong>Age:</strong> Younger patients → ATDs first</li>
+                        <li>• <strong>Pregnancy:</strong> PTU in 1st trimester, MMI later</li>
+                        <li>• <strong>Goiter size:</strong> Large → Surgery or RAI</li>
+                        <li>• <strong>Eye disease:</strong> Avoid RAI if severe</li>
+                        <li>• <strong>Patient preference:</strong> Consider lifestyle</li>
+                    </ul>
+                </div>
+                <div class="success-box">
+                    <h3>📋 Graves' Disease Algorithm</h3>
+                    <p><strong>1st line:</strong> Antithyroid drugs (12-18 months)</p>
+                    <p><strong>Remission rate:</strong> 30-50%</p>
+                    <p><strong>Recurrence:</strong> RAI or surgery</p>
+                    <p><strong>Contraindications to ATDs:</strong> RAI or surgery</p>
+                
